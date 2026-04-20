@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Four Button Form</title>
+</head>
+<body>
+
+<form id="calculatorForm">
+    <label for="num1">Input 1:</label>
+    <input type="number" id="num1" name="num1" required> <br><br>
+
+    <label for="num2">Input 2:</label>
+    <input type="number" id="num2" name="num2" required> <br><br>
+
+    <!-- Four Different Buttons -->
+    <button type="button" onclick="calculate('add')">Add</button>
+    <button type="button" onclick="calculate('sub')">Subtract</button>
+    <button type="button" onclick="calculate('mul')">Multiply</button>
+    <button type="button" onclick="calculate('div')">Divide</button>
+</form>
+
+<h3 id="result">Result: </h3>
+
+<script>
+    function calculate(action) {
+        let n1 = parseFloat(document.getElementById('num1').value);
+        let n2 = parseFloat(document.getElementById('num2').value);
+        let res = 0;
+
+        if (isNaN(n1) || isNaN(n2)) {
+            alert("Please enter numbers in both fields");
+            return;
+        }
+
+        switch(action) {
+            case 'add': res = n1 + n2; break;
+            case 'sub': res = n1 - n2; break;
+            case 'mul': res = n1 * n2; break;
+            case 'div': res = n2 !== 0 ? n1 / n2 : "Cannot divide by zero"; break;
+        }
+        document.getElementById('result').innerText = "Result: " + res;
+    }
+</script>
+
+</body>
+</html>
